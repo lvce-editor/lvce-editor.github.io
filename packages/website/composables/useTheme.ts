@@ -8,10 +8,12 @@ export const useTheme = (): {
 
   const setTheme = (newTheme: "light" | "dark"): void => {
     theme.value = newTheme;
-    if (import.meta.client) {
-      document.documentElement.dataset.theme = newTheme;
-      localStorage.setItem("theme", newTheme);
+    if (!import.meta.client) {
+      return;
     }
+
+    document.documentElement.dataset.theme = newTheme;
+    localStorage.setItem("theme", newTheme);
   };
 
   const toggleTheme = (): void => {
