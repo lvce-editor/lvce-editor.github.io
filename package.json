@@ -24,7 +24,7 @@
     "type-check": "tsc -b"
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.0.1",
+    "@lvce-editor/eslint-config": "^19.1.0",
     "@nuxt/eslint-plugin": "^1.16.0",
     "@typescript-eslint/parser": "^8.63.0",
     "eslint": "10.12.0",
