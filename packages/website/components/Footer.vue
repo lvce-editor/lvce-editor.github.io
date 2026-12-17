@@ -7,8 +7,8 @@
 </template>
 
 <script setup lang="ts">
-const config = useRuntimeConfig();
-const currentYear = config.public.currentYear;
+const config = useRuntimeConfig()
+const currentYear = config.public.currentYear
 </script>
 
 <style scoped>
@@ -30,7 +30,7 @@ const currentYear = config.public.currentYear;
 
 .footer-text {
   color: var(--text-tertiary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
   transition: color 0.3s ease;
 }

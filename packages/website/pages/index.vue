@@ -16,16 +16,15 @@
 
 <script setup lang="ts">
 useHead({
-  title:
-    "Lvce Editor - A Modern Code Editor Built for Developers | Fast & Extensible",
+  title: 'Lvce Editor - A Modern Code Editor Built for Developers | Fast & Extensible',
   meta: [
     {
-      name: "description",
+      name: 'description',
       content:
-        "Experience a powerful, fast, and extensible code editor designed to enhance your development workflow. Download Lvce Editor for Windows, macOS, or Linux.",
+        'Experience a powerful, fast, and extensible code editor designed to enhance your development workflow. Download Lvce Editor for Windows, macOS, or Linux.',
     },
   ],
-});
+})
 </script>
 
 <style scoped>

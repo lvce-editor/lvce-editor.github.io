@@ -3,51 +3,36 @@
     <div class="container">
       <div class="features-header">
         <h2 class="features-title">Powerful Features</h2>
-        <p class="features-subtitle">
-          Everything you need for modern development
-        </p>
+        <p class="features-subtitle">Everything you need for modern development</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
           <h3 class="feature-title">Lightning Fast</h3>
           <p class="feature-description">
-            Built for performance with instant startup and smooth editing
-            experience. No lag, no delays—just pure speed.
+            Built for performance with instant startup and smooth editing experience. No lag, no delays—just pure speed.
           </p>
         </div>
         <div class="feature-card">
           <h3 class="feature-title">Extensible</h3>
-          <p class="feature-description">
-            Customize and extend with plugins to fit your workflow. Build your
-            perfect development environment.
-          </p>
+          <p class="feature-description">Customize and extend with plugins to fit your workflow. Build your perfect development environment.</p>
         </div>
         <div class="feature-card">
           <h3 class="feature-title">Beautiful UI</h3>
           <p class="feature-description">
-            Modern, clean interface designed for focus and productivity.
-            Beautiful themes that adapt to your preferences.
+            Modern, clean interface designed for focus and productivity. Beautiful themes that adapt to your preferences.
           </p>
         </div>
         <div class="feature-card">
           <h3 class="feature-title">Cross-Platform</h3>
-          <p class="feature-description">
-            Available on Windows, macOS, and Linux. Your editor, your way, on
-            any platform.
-          </p>
+          <p class="feature-description">Available on Windows, macOS, and Linux. Your editor, your way, on any platform.</p>
         </div>
         <div class="feature-card">
           <h3 class="feature-title">Developer-Focused</h3>
-          <p class="feature-description">
-            Built by developers, for developers. Every feature is designed with
-            your workflow in mind.
-          </p>
+          <p class="feature-description">Built by developers, for developers. Every feature is designed with your workflow in mind.</p>
         </div>
         <div class="feature-card">
           <h3 class="feature-title">Open Source</h3>
-          <p class="feature-description">
-            Free and open source. Contribute, customize, and make it your own.
-          </p>
+          <p class="feature-description">Free and open source. Contribute, customize, and make it your own.</p>
         </div>
       </div>
     </div>
@@ -84,7 +69,7 @@
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -1px;
   transition: color 0.3s ease;
 }
@@ -112,7 +97,7 @@
   text-align: center;
   transition: all 0.3s ease;
   position: relative;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .feature-card:hover {
@@ -126,7 +111,7 @@
   font-weight: 600;
   margin-bottom: 1rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -0.3px;
   transition: color 0.3s ease;
 }

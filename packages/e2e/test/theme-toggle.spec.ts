@@ -1,89 +1,78 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from '@playwright/test'
 
-test("theme toggle button is visible", async ({ page }) => {
-  await page.goto("/");
-  const themeToggle = page.getByRole("button", {
+test('theme toggle button is visible', async ({ page }) => {
+  await page.goto('/')
+  const themeToggle = page.getByRole('button', {
     name: /Switch to (dark|light) mode/i,
-  });
-  await expect(themeToggle).toBeVisible();
-});
+  })
+  await expect(themeToggle).toBeVisible()
+})
 
-test("theme toggle switches between light and dark", async ({ page }) => {
-  await page.goto("/");
-  const html = page.locator("html");
-  const themeToggle = page.getByRole("button", {
+test('theme toggle switches between light and dark', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const themeToggle = page.getByRole('button', {
     name: /Switch to (dark|light) mode/i,
-  });
+  })
 
   // Check initial theme is light
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(themeToggle).toHaveAttribute(
-    "aria-label",
-    "Switch to dark mode",
-  );
+  await expect(html).toHaveAttribute('data-theme', 'light')
+  await expect(themeToggle).toHaveAttribute('aria-label', 'Switch to dark mode')
 
   // Toggle to dark
-  await themeToggle.click();
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(themeToggle).toHaveAttribute(
-    "aria-label",
-    "Switch to light mode",
-  );
+  await themeToggle.click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
+  await expect(themeToggle).toHaveAttribute('aria-label', 'Switch to light mode')
 
   // Toggle back to light
-  await themeToggle.click();
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(themeToggle).toHaveAttribute(
-    "aria-label",
-    "Switch to dark mode",
-  );
-});
+  await themeToggle.click()
+  await expect(html).toHaveAttribute('data-theme', 'light')
+  await expect(themeToggle).toHaveAttribute('aria-label', 'Switch to dark mode')
+})
 
-test("theme persists in localStorage", async ({ page }) => {
-  await page.goto("/");
-  const html = page.locator("html");
-  const themeToggle = page.getByRole("button", {
+test('theme persists in localStorage', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const themeToggle = page.getByRole('button', {
     name: /Switch to (dark|light) mode/i,
-  });
+  })
 
   // Toggle to dark
-  await themeToggle.click();
-  await expect(html).toHaveAttribute("data-theme", "dark");
+  await themeToggle.click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
 
   // Check localStorage
-  const theme = await page.evaluate(() => localStorage.getItem("theme"));
-  expect(theme).toBe("dark");
+  const theme = await page.evaluate(() => localStorage.getItem('theme'))
+  expect(theme).toBe('dark')
 
   // Toggle to light
-  await themeToggle.click();
-  await expect(html).toHaveAttribute("data-theme", "light");
+  await themeToggle.click()
+  await expect(html).toHaveAttribute('data-theme', 'light')
 
   // Check localStorage
-  const themeAfterToggle = await page.evaluate(() =>
-    localStorage.getItem("theme"),
-  );
-  expect(themeAfterToggle).toBe("light");
-});
+  const themeAfterToggle = await page.evaluate(() => localStorage.getItem('theme'))
+  expect(themeAfterToggle).toBe('light')
+})
 
-test("theme persists after page reload", async ({ page }) => {
-  await page.goto("/");
-  const html = page.locator("html");
-  const themeToggle = page.getByRole("button", {
+test('theme persists after page reload', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const themeToggle = page.getByRole('button', {
     name: /Switch to (dark|light) mode/i,
-  });
+  })
 
   // Toggle to dark
-  await themeToggle.click();
-  await expect(html).toHaveAttribute("data-theme", "dark");
+  await themeToggle.click()
+  await expect(html).toHaveAttribute('data-theme', 'dark')
 
   // Reload page
-  await page.reload();
+  await page.reload()
 
   // Verify theme is still dark
-  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(html).toHaveAttribute('data-theme', 'dark')
   await expect(
-    page.getByRole("button", {
+    page.getByRole('button', {
       name: /Switch to light mode/i,
     }),
-  ).toBeVisible();
-});
+  ).toBeVisible()
+})

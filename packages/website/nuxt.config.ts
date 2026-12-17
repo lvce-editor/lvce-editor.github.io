@@ -1,23 +1,23 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { defineNuxtConfig } from "nuxt/config";
-import config from "./config.json" with { type: "json" };
+import { defineNuxtConfig } from 'nuxt/config'
+import config from './config.json' with { type: 'json' }
 
 export default defineNuxtConfig({
-  modules: ["@nuxtjs/seo", "@nuxt/fonts"],
+  modules: ['@nuxtjs/seo', '@nuxt/fonts'],
   ssr: true,
   devtools: { enabled: true },
   app: {
     head: {
-      link: [{ href: "/favicon.ico", rel: "icon", type: "image/x-icon" }],
+      link: [{ href: '/favicon.ico', rel: 'icon', type: 'image/x-icon' }],
       meta: [
-        { charset: "utf-8" },
-        { content: "width=device-width, initial-scale=1", name: "viewport" },
+        { charset: 'utf-8' },
+        { content: 'width=device-width, initial-scale=1', name: 'viewport' },
         {
-          content: "Lvce Editor - A modern code editor for developers",
-          name: "description",
+          content: 'Lvce Editor - A modern code editor for developers',
+          name: 'description',
         },
       ],
-      title: "Lvce Editor",
+      title: 'Lvce Editor',
     },
   },
 
@@ -29,9 +29,9 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    compatibilityDate: "2026-01-03",
+    compatibilityDate: '2026-01-03',
     prerender: {
-      routes: ["/", "/download"],
+      routes: ['/', '/download'],
     },
   },
-});
+})

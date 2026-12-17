@@ -23,8 +23,13 @@
     "test": "npm test --workspaces --if-present",
     "type-check": "tsc -b"
   },
+  "prettier": {
+    "printWidth": 150,
+    "semi": false,
+    "singleQuote": true
+  },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.1.0",
+    "@lvce-editor/eslint-config": "^19.4.0",
     "@nuxt/eslint-plugin": "^1.16.0",
     "@typescript-eslint/parser": "^8.63.0",
     "eslint": "10.12.0",

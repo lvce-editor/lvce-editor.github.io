@@ -3,10 +3,7 @@
     <div class="container">
       <div class="demo-content">
         <h2 class="demo-title">Try it out</h2>
-        <p class="demo-description">
-          Experience Lvce Editor directly in your browser. No installation
-          required.
-        </p>
+        <p class="demo-description">Experience Lvce Editor directly in your browser. No installation required.</p>
         <div class="iframe-wrapper">
           <iframe
             src="https://lvce-editor.github.io/theme-atom-one-dark/"
@@ -51,7 +48,7 @@
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -1px;
   transition: color 0.3s ease;
 }
@@ -80,7 +77,7 @@
   transition: all 0.3s ease;
 }
 
-[data-theme="dark"] .iframe-wrapper {
+[data-theme='dark'] .iframe-wrapper {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
