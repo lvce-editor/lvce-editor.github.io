@@ -8,33 +8,11 @@
           </NuxtLink>
         </div>
         <nav class="header-nav">
-          <button
-            @click="toggleTheme"
-            class="theme-toggle"
-            :aria-label="
-              theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
-            "
-          >
-            <img
-              v-if="theme === 'light'"
-              src="/theme-dark-icon.svg"
-              alt="Dark mode"
-              class="theme-icon"
-            />
-            <img
-              v-else
-              src="/theme-light-icon.svg"
-              alt="Light mode"
-              class="theme-icon"
-            />
+          <button @click="toggleTheme" class="theme-toggle" :aria-label="theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'">
+            <img v-if="theme === 'light'" src="/theme-dark-icon.svg" alt="Dark mode" class="theme-icon" />
+            <img v-else src="/theme-light-icon.svg" alt="Light mode" class="theme-icon" />
           </button>
-          <a
-            href="https://lvce-editor.github.io/blog/"
-            class="blog-link"
-            aria-label="Blog"
-          >
-            Blog
-          </a>
+          <a href="https://lvce-editor.github.io/blog/" class="blog-link" aria-label="Blog"> Blog </a>
           <NuxtLink to="/download" class="nav-link">Download</NuxtLink>
           <a
             href="https://github.com/lvce-editor/lvce-editor/"
@@ -52,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-const { theme, toggleTheme } = useTheme();
+const { theme, toggleTheme } = useTheme()
 </script>
 
 <style scoped>
@@ -101,7 +79,7 @@ const { theme, toggleTheme } = useTheme();
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.5px;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   transition: color 0.3s ease;
 }
 
@@ -161,7 +139,7 @@ const { theme, toggleTheme } = useTheme();
   opacity: 1;
 }
 
-[data-theme="light"] .github-icon {
+[data-theme='light'] .github-icon {
   filter: brightness(0);
 }
 
@@ -194,11 +172,11 @@ const { theme, toggleTheme } = useTheme();
   opacity: 1;
 }
 
-[data-theme="light"] .theme-icon {
+[data-theme='light'] .theme-icon {
   filter: brightness(0);
 }
 
-[data-theme="dark"] .theme-icon {
+[data-theme='dark'] .theme-icon {
   filter: brightness(0) invert(1);
 }
 </style>

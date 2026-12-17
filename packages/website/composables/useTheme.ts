@@ -1,38 +1,38 @@
 export const useTheme = (): {
-  initTheme: () => void;
-  setTheme: (newTheme: "light" | "dark") => void;
-  theme: Readonly<Ref<"light" | "dark">>;
-  toggleTheme: () => void;
+  initTheme: () => void
+  setTheme: (newTheme: 'light' | 'dark') => void
+  theme: Readonly<Ref<'light' | 'dark'>>
+  toggleTheme: () => void
 } => {
-  const theme = useState<"light" | "dark">("theme", () => "light");
+  const theme = useState<'light' | 'dark'>('theme', () => 'light')
 
-  const setTheme = (newTheme: "light" | "dark"): void => {
-    theme.value = newTheme;
+  const setTheme = (newTheme: 'light' | 'dark'): void => {
+    theme.value = newTheme
     if (!import.meta.client) {
-      return;
+      return
     }
 
-    document.documentElement.dataset.theme = newTheme;
-    localStorage.setItem("theme", newTheme);
-  };
+    document.documentElement.dataset.theme = newTheme
+    localStorage.setItem('theme', newTheme)
+  }
 
   const toggleTheme = (): void => {
-    setTheme(theme.value === "light" ? "dark" : "light");
-  };
+    setTheme(theme.value === 'light' ? 'dark' : 'light')
+  }
 
   const initTheme = (): void => {
     if (!import.meta.client) {
-      return;
+      return
     }
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
-    const initialTheme = savedTheme || "light";
-    setTheme(initialTheme);
-  };
+    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null
+    const initialTheme = savedTheme || 'light'
+    setTheme(initialTheme)
+  }
 
   return {
     initTheme,
     setTheme,
     theme: readonly(theme),
     toggleTheme,
-  };
-};
+  }
+}

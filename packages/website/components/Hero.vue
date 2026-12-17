@@ -6,44 +6,25 @@
           A Modern Code Editor
           <span class="accent-text">Built for Developers</span>
         </h2>
-        <p class="hero-description">
-          Experience a powerful, fast, and extensible code editor designed to
-          enhance your development workflow.
-        </p>
+        <p class="hero-description">Experience a powerful, fast, and extensible code editor designed to enhance your development workflow.</p>
         <div class="download-section">
           <h3 class="download-title">Download for your platform</h3>
           <div class="download-buttons">
-            <a
-              :href="downloadUrls.windows"
-              class="download-button windows"
-              rel="download"
-            >
-              <img
-                src="/windows-icon.svg"
-                alt="Windows"
-                class="platform-icon"
-              />
+            <a :href="downloadUrls.windows" class="download-button windows" rel="download">
+              <img src="/windows-icon.svg" alt="Windows" class="platform-icon" />
               <div class="button-content">
                 <span class="button-label">Windows</span>
                 <span class="button-subtitle">.exe</span>
               </div>
             </a>
-            <a
-              :href="downloadUrls.macos"
-              class="download-button macos"
-              rel="download"
-            >
+            <a :href="downloadUrls.macos" class="download-button macos" rel="download">
               <img src="/macos-icon.svg" alt="macOS" class="platform-icon" />
               <div class="button-content">
                 <span class="button-label">macOS</span>
                 <span class="button-subtitle">.dmg</span>
               </div>
             </a>
-            <a
-              :href="downloadUrls.linux"
-              class="download-button linux"
-              rel="download"
-            >
+            <a :href="downloadUrls.linux" class="download-button linux" rel="download">
               <img src="/linux-icon.svg" alt="Linux" class="platform-icon" />
               <div class="button-content">
                 <span class="button-label">Linux</span>
@@ -52,9 +33,7 @@
             </a>
           </div>
           <div class="other-platforms-link">
-            <NuxtLink to="/download" class="other-platforms-text">
-              See All Downloads
-            </NuxtLink>
+            <NuxtLink to="/download" class="other-platforms-text"> See All Downloads </NuxtLink>
           </div>
         </div>
       </div>
@@ -63,16 +42,16 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import { getAllDownloadUrls } from "~/utils/downloadUrls";
+import { computed } from 'vue'
+import { getAllDownloadUrls } from '~/utils/downloadUrls'
 
-const config = useRuntimeConfig();
+const config = useRuntimeConfig()
 const downloadUrls = computed(() =>
   getAllDownloadUrls({
     version: config.public.version,
     releaseUrlBase: config.public.releaseUrlBase,
   }),
-);
+)
 </script>
 
 <style scoped>
@@ -100,7 +79,7 @@ const downloadUrls = computed(() =>
   line-height: 1.1;
   margin-bottom: 1.5rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -1.5px;
   transition: color 0.3s ease;
 }
@@ -119,7 +98,7 @@ const downloadUrls = computed(() =>
   color: var(--text-secondary);
   margin-bottom: 4rem;
   line-height: 1.7;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   max-width: 600px;
   margin-left: auto;
@@ -136,7 +115,7 @@ const downloadUrls = computed(() =>
   font-weight: 500;
   margin-bottom: 2rem;
   color: var(--text-tertiary);
-  font-family: "JetBrains Mono", monospace;
+  font-family: 'JetBrains Mono', monospace;
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: color 0.3s ease;
@@ -163,7 +142,7 @@ const downloadUrls = computed(() =>
   transition: all 0.2s ease;
   cursor: pointer;
   position: relative;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .download-button:hover {
@@ -201,7 +180,7 @@ const downloadUrls = computed(() =>
   font-size: 0.75rem;
   color: var(--text-tertiary);
   margin-top: 0.25rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: 'JetBrains Mono', monospace;
   transition: color 0.3s ease;
 }
 
@@ -218,7 +197,7 @@ const downloadUrls = computed(() =>
   color: var(--text-tertiary);
   text-decoration: none;
   transition: color 0.2s ease;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .other-platforms-text:hover {

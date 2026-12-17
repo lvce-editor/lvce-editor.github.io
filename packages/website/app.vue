@@ -8,11 +8,11 @@
 </template>
 
 <script setup lang="ts">
-const { initTheme } = useTheme();
+const { initTheme } = useTheme()
 
 onMounted(() => {
-  initTheme();
-});
+  initTheme()
+})
 </script>
 
 <style>
@@ -30,14 +30,10 @@ onMounted(() => {
   --card-bg: rgba(0, 0, 0, 0.02);
   --card-bg-hover: rgba(0, 0, 0, 0.05);
   --grain-opacity: 0.03;
-  --radial-gradient: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.02) 0%,
-    transparent 70%
-  );
+  --radial-gradient: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
 }
 
-[data-theme="dark"] {
+[data-theme='dark'] {
   /* Dark theme */
   --bg-primary: #0a0a0a;
   --bg-secondary: #111111;
@@ -51,11 +47,7 @@ onMounted(() => {
   --card-bg: rgba(255, 255, 255, 0.02);
   --card-bg-hover: rgba(255, 255, 255, 0.04);
   --grain-opacity: 0.15;
-  --radial-gradient: radial-gradient(
-    ellipse at center,
-    rgba(255, 255, 255, 0.02) 0%,
-    transparent 70%
-  );
+  --radial-gradient: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
 }
 
 * {
@@ -66,10 +58,10 @@ onMounted(() => {
 
 body {
   font-family:
-    "Inter",
+    'Inter',
     -apple-system,
     BlinkMacSystemFont,
-    "Segoe UI",
+    'Segoe UI',
     sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
@@ -97,7 +89,7 @@ body {
 }
 
 .modern-retro-bg::before {
-  content: "";
+  content: '';
   position: fixed;
   top: 0;
   left: 0;
@@ -115,7 +107,7 @@ body {
   width: 100%;
   height: 100%;
   opacity: var(--grain-opacity);
-  background-image: url("/grain-overlay.svg");
+  background-image: url('/grain-overlay.svg');
   pointer-events: none;
   z-index: 2;
   mix-blend-mode: overlay;

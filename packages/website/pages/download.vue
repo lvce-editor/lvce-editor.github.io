@@ -8,51 +8,26 @@
           <div class="download-hero-content">
             <h2 class="download-hero-title">Download Lvce Editor</h2>
             <p class="download-hero-description">
-              Get the latest version of Lvce Editor for your platform. Choose
-              the installer that matches your operating system.
+              Get the latest version of Lvce Editor for your platform. Choose the installer that matches your operating system.
             </p>
             <div class="download-section">
               <div class="download-buttons">
-                <a
-                  :href="downloadUrls.windows"
-                  class="download-button windows"
-                  rel="download"
-                >
-                  <img
-                    src="/windows-icon.svg"
-                    alt="Windows"
-                    class="platform-icon"
-                  />
+                <a :href="downloadUrls.windows" class="download-button windows" rel="download">
+                  <img src="/windows-icon.svg" alt="Windows" class="platform-icon" />
                   <div class="button-content">
                     <span class="button-label">Windows</span>
                     <span class="button-subtitle">.exe installer</span>
                   </div>
                 </a>
-                <a
-                  :href="downloadUrls.macos"
-                  class="download-button macos"
-                  rel="download"
-                >
-                  <img
-                    src="/macos-icon.svg"
-                    alt="macOS"
-                    class="platform-icon"
-                  />
+                <a :href="downloadUrls.macos" class="download-button macos" rel="download">
+                  <img src="/macos-icon.svg" alt="macOS" class="platform-icon" />
                   <div class="button-content">
                     <span class="button-label">macOS</span>
                     <span class="button-subtitle">.dmg installer</span>
                   </div>
                 </a>
-                <a
-                  :href="downloadUrls.linux"
-                  class="download-button linux"
-                  rel="download"
-                >
-                  <img
-                    src="/linux-icon.svg"
-                    alt="Linux"
-                    class="platform-icon"
-                  />
+                <a :href="downloadUrls.linux" class="download-button linux" rel="download">
+                  <img src="/linux-icon.svg" alt="Linux" class="platform-icon" />
                   <div class="button-content">
                     <span class="button-label">Linux</span>
                     <span class="button-subtitle">.deb package</span>
@@ -95,21 +70,14 @@
               <ul class="info-list">
                 <li>Windows: Run the .exe installer</li>
                 <li>macOS: Open the .dmg and drag to Applications</li>
-                <li>
-                  Linux: Install the .deb package with your package manager
-                </li>
+                <li>Linux: Install the .deb package with your package manager</li>
               </ul>
             </div>
             <div class="info-card">
               <h3 class="info-title">Need Help?</h3>
               <p class="info-description">
                 Check out our
-                <a
-                  href="https://github.com/lvce-editor/lvce-editor/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="info-link"
-                >
+                <a href="https://github.com/lvce-editor/lvce-editor/" target="_blank" rel="noopener noreferrer" class="info-link">
                   GitHub repository
                 </a>
                 for documentation, issues, and community support.
@@ -122,59 +90,51 @@
 
     <footer class="footer">
       <div class="container">
-        <p class="footer-text">
-          © {{ currentYear }} Lvce Editor. Open source and built with ❤️
-        </p>
+        <p class="footer-text">© {{ currentYear }} Lvce Editor. Open source and built with ❤️</p>
       </div>
     </footer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue";
-import {
-  type DownloadVariant,
-  getAllDownloadUrls,
-  getAdditionalDownloadVariants,
-  getVariantDownloadUrl,
-} from "~/utils/downloadUrls";
+import { computed } from 'vue'
+import { type DownloadVariant, getAllDownloadUrls, getAdditionalDownloadVariants, getVariantDownloadUrl } from '~/utils/downloadUrls'
 
 useHead({
-  title:
-    "Download Lvce Editor - Free Code Editor for Windows, macOS, and Linux",
+  title: 'Download Lvce Editor - Free Code Editor for Windows, macOS, and Linux',
   meta: [
     {
-      name: "description",
+      name: 'description',
       content:
-        "Download Lvce Editor for Windows, macOS, or Linux. Get the latest version of our modern, fast, and extensible code editor designed for developers.",
+        'Download Lvce Editor for Windows, macOS, or Linux. Get the latest version of our modern, fast, and extensible code editor designed for developers.',
     },
   ],
-});
+})
 
-const config = useRuntimeConfig();
-const currentYear = config.public.currentYear;
+const config = useRuntimeConfig()
+const currentYear = config.public.currentYear
 const downloadUrls = computed(() =>
   getAllDownloadUrls({
     version: config.public.version,
     releaseUrlBase: config.public.releaseUrlBase,
   }),
-);
+)
 
 const additionalVariants = computed(() =>
   getAdditionalDownloadVariants({
     version: config.public.version,
     releaseUrlBase: config.public.releaseUrlBase,
   }),
-);
+)
 
 function getVariantUrl(variant: DownloadVariant): string {
   return getVariantDownloadUrl(variant, {
     version: config.public.version,
     releaseUrlBase: config.public.releaseUrlBase,
-  });
+  })
 }
 
-const { theme, toggleTheme } = useTheme();
+const { theme, toggleTheme } = useTheme()
 </script>
 
 <style scoped>
@@ -214,7 +174,7 @@ const { theme, toggleTheme } = useTheme();
   line-height: 1.1;
   margin-bottom: 1.5rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -1.5px;
   transition: color 0.3s ease;
 }
@@ -224,7 +184,7 @@ const { theme, toggleTheme } = useTheme();
   color: var(--text-secondary);
   margin-bottom: 4rem;
   line-height: 1.7;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
   max-width: 700px;
   margin-left: auto;
@@ -257,7 +217,7 @@ const { theme, toggleTheme } = useTheme();
   transition: all 0.2s ease;
   cursor: pointer;
   position: relative;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .download-button:hover {
@@ -267,7 +227,7 @@ const { theme, toggleTheme } = useTheme();
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme="dark"] .download-button:hover {
+[data-theme='dark'] .download-button:hover {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
@@ -282,7 +242,7 @@ const { theme, toggleTheme } = useTheme();
   opacity: 1;
 }
 
-[data-theme="dark"] .platform-icon {
+[data-theme='dark'] .platform-icon {
   filter: invert(1);
 }
 
@@ -304,7 +264,7 @@ const { theme, toggleTheme } = useTheme();
   font-size: 0.875rem;
   color: var(--text-tertiary);
   margin-top: 0.375rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: 'JetBrains Mono', monospace;
   transition: color 0.3s ease;
 }
 
@@ -320,7 +280,7 @@ const { theme, toggleTheme } = useTheme();
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
   text-align: center;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   transition: color 0.3s ease;
 }
 
@@ -343,7 +303,7 @@ const { theme, toggleTheme } = useTheme();
   text-decoration: none;
   color: var(--text-primary);
   transition: all 0.2s ease;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .variant-link:hover {
@@ -353,7 +313,7 @@ const { theme, toggleTheme } = useTheme();
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="dark"] .variant-link:hover {
+[data-theme='dark'] .variant-link:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
@@ -368,7 +328,7 @@ const { theme, toggleTheme } = useTheme();
   font-size: 0.75rem;
   color: var(--text-tertiary);
   margin-top: 0.25rem;
-  font-family: "JetBrains Mono", monospace;
+  font-family: 'JetBrains Mono', monospace;
   transition: color 0.3s ease;
 }
 
@@ -394,7 +354,7 @@ const { theme, toggleTheme } = useTheme();
   border-radius: 12px;
   transition: all 0.3s ease;
   position: relative;
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 .info-card:hover {
@@ -408,7 +368,7 @@ const { theme, toggleTheme } = useTheme();
   font-weight: 600;
   margin-bottom: 1.5rem;
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -0.3px;
   transition: color 0.3s ease;
 }
@@ -430,7 +390,7 @@ const { theme, toggleTheme } = useTheme();
 }
 
 .info-list li::before {
-  content: "•";
+  content: '•';
   position: absolute;
   left: 0;
   color: var(--text-tertiary);
@@ -469,7 +429,7 @@ const { theme, toggleTheme } = useTheme();
 
 .footer-text {
   color: var(--text-tertiary);
-  font-family: "Inter", sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
   transition: color 0.3s ease;
 }
